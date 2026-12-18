@@ -1,0 +1,1113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMaze | Enter the Mystery</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #100d20;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --purple: #9b78ec;
+            --light-purple: #c19aff;
+            --card: #211a38;
+            --border: #3b3059;
+            --muted: #bdb3d0;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            background: rgba(29, 23, 51, 0.96);
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(12px);
+            gap: 20px;
+        }
+
+        .logo {
+            color: var(--light-purple);
+            text-decoration: none;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #e7e0f5;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--light-purple);
+        }
+
+        .nav-links .nav-button {
+            background: #8059d9;
+            padding: 12px 19px;
+            border-radius: 8px;
+            color: white;
+        }
+
+        .nav-links .nav-button:hover {
+            background: #9b78ec;
+            color: white;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 650px;
+            padding: 90px 8%;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            align-items: center;
+            gap: 60px;
+            background:
+                radial-gradient(ellipse at 80% 40%, #39255f 0%, transparent 45%),
+                linear-gradient(135deg, #100d20, #17112b);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 680px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            background: #29203e;
+            border: 1px solid #59417f;
+            border-radius: 30px;
+            color: var(--light-purple);
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin-bottom: 27px;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #a783f5;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #a783f5;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 5vw, 65px);
+            line-height: 1.15;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+        }
+
+        .hero h1 span {
+            color: var(--light-purple);
+        }
+
+        .hero-description {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.9;
+            margin: 25px 0 30px;
+            max-width: 580px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 15px 24px;
+            border-radius: 9px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .primary-btn {
+            background: linear-gradient(120deg, #7652d6, #a17be9);
+            color: white;
+            box-shadow: 0 7px 25px rgba(118, 82, 214, 0.2);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(118, 82, 214, 0.4);
+        }
+
+        .secondary-btn {
+            border: 1px solid #7652d6;
+            color: #e6dcff;
+            background: #211a38;
+        }
+
+        .secondary-btn:hover {
+            background: #38265b;
+            transform: translateY(-4px);
+        }
+
+        .hero-features {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-top: 35px;
+            color: #bdb3d0;
+            font-size: 13px;
+        }
+
+        /* HERO VISUAL */
+
+        .hero-visual {
+            min-height: 440px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .glow-circle {
+            width: 350px;
+            height: 350px;
+            background: #7045b6;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: 0.24;
+            position: absolute;
+        }
+
+        .mystery-card {
+            width: 330px;
+            min-height: 390px;
+            padding: 27px;
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(145deg, #30234c, #1b152e);
+            border: 1px solid #7652a9;
+            border-radius: 17px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+            transform: rotate(3deg);
+            transition: 0.4s;
+        }
+
+        .mystery-card:hover {
+            transform: rotate(0deg) translateY(-8px);
+        }
+
+        .mystery-card-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #c19aff;
+            letter-spacing: 1px;
+        }
+
+        .case-status {
+            color: #9fe4bd;
+        }
+
+        .mystery-icon {
+            font-size: 75px;
+            text-align: center;
+            margin: 30px 0 15px;
+        }
+
+        .mystery-card h2 {
+            text-align: center;
+            font-size: 25px;
+            letter-spacing: 3px;
+            color: var(--light-purple);
+        }
+
+        .mystery-card > p {
+            color: var(--muted);
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 13px 0 22px;
+        }
+
+        .mystery-divider {
+            height: 1px;
+            background: #59417f;
+            margin-bottom: 20px;
+        }
+
+        .mystery-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 16px;
+            font-size: 10px;
+        }
+
+        .mystery-info span {
+            color: #a99fba;
+        }
+
+        .mystery-info strong {
+            color: #e6dcff;
+            font-size: 10px;
+        }
+
+        .mystery-stamp {
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            border: 2px solid #c19aff;
+            padding: 6px 10px;
+            color: #c19aff;
+            font-size: 11px;
+            transform: rotate(-10deg);
+            opacity: 0.8;
+        }
+
+        .floating-icon {
+            position: absolute;
+            background: #30264b;
+            border: 1px solid #7652d6;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 25px;
+            box-shadow: 0 10px 30px #00000055;
+            animation: float 3s ease-in-out infinite;
+            z-index: 3;
+        }
+
+        .icon-one {
+            top: 65px;
+            left: 5px;
+        }
+
+        .icon-two {
+            bottom: 70px;
+            right: 0;
+            animation-delay: 0.7s;
+        }
+
+        .icon-three {
+            top: 50px;
+            right: 5px;
+            animation-delay: 1.3s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-13px);
+            }
+        }
+
+        /* STATS */
+
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: #1b1530;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 38px 8%;
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item h2 {
+            color: var(--light-purple);
+            font-size: 35px;
+            margin-bottom: 8px;
+        }
+
+        .stat-item h2 span {
+            color: white;
+        }
+
+        .stat-item p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* COMMON SECTION */
+
+        .section-heading {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 45px;
+        }
+
+        .section-tag {
+            color: var(--light-purple);
+            font-size: 12px;
+            letter-spacing: 2.5px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .section-heading h2,
+        .about-content h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .section-heading h2 span,
+        .about-content h2 span {
+            color: var(--light-purple);
+        }
+
+        .section-heading > p:last-child {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* MYSTERY CASES */
+
+        .cases-section {
+            padding: 90px 8%;
+            background: #100d20;
+        }
+
+        .case-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .case-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .case-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--purple);
+            box-shadow: 0 15px 35px #00000044;
+        }
+
+        /* CASE IMAGES */
+
+        .case-image {
+            height: 190px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .case-card:hover .case-image img {
+            transform: scale(1.08);
+        }
+
+        .case-image label {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #211a38;
+            border: 1px solid #7652d6;
+            color: #d7c5ff;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .case-content {
+            padding: 23px;
+        }
+
+        .case-number {
+            color: var(--light-purple);
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+        }
+
+        .case-content h3 {
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .case-content > p:not(.case-number) {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            min-height: 70px;
+        }
+
+        .case-link {
+            display: inline-block;
+            color: var(--light-purple);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .case-link:hover {
+            color: white;
+        }
+
+        .all-cases {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* ABOUT */
+
+        .about-section {
+            padding: 90px 8%;
+            background: #1b1530;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            align-items: center;
+            gap: 70px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .about-visual {
+            min-height: 330px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .about-circle {
+            width: 280px;
+            height: 280px;
+            border: 2px solid #7652d6;
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: 0 0 50px #7652d633;
+        }
+
+        .about-symbol {
+            font-size: 120px;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 10px 20px #7652d655);
+        }
+
+        .about-content h2 {
+            line-height: 1.3;
+            margin-bottom: 22px;
+        }
+
+        .about-content > p:not(.section-tag) {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .about-points {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 30px;
+            color: #ddd3ed;
+            font-size: 14px;
+        }
+
+        .about-points div {
+            color: #c19aff;
+        }
+
+        /* FINAL CTA */
+
+        .final-cta {
+            text-align: center;
+            padding: 95px 20px;
+            background:
+                radial-gradient(ellipse at center, #39255f, transparent 70%),
+                #100d20;
+        }
+
+        .final-cta h2 {
+            font-size: 40px;
+            line-height: 1.4;
+            margin: 20px 0;
+        }
+
+        .final-cta h2 span {
+            color: var(--light-purple);
+        }
+
+        .final-cta > p:not(.section-tag) {
+            color: var(--muted);
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: #0b0915;
+            border-top: 1px solid var(--border);
+            padding: 45px 20px 25px;
+            text-align: center;
+        }
+
+        .footer > p {
+            color: var(--muted);
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #bdb3d0;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--light-purple);
+        }
+
+        .footer .copyright {
+            color: #756d85;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 70px 7%;
+            }
+
+            .hero-content {
+                margin: auto;
+                text-align: center;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons,
+            .hero-features {
+                justify-content: center;
+            }
+
+            .case-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-section {
+                gap: 35px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                flex-direction: column;
+                padding: 18px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .hero h1 {
+                font-size: 37px;
+            }
+
+            .hero-features {
+                gap: 15px;
+            }
+
+            .hero-visual {
+                min-height: 420px;
+            }
+
+            .mystery-card {
+                width: 290px;
+            }
+
+            .stats-section {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 35px 20px;
+            }
+
+            .case-container {
+                grid-template-columns: 1fr;
+            }
+
+            .cases-section,
+            .about-section {
+                padding: 65px 22px;
+            }
+
+            .about-section {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .about-points {
+                text-align: left;
+                display: inline-grid;
+            }
+
+            .about-content h2,
+            .section-heading h2 {
+                font-size: 30px;
+            }
+
+            .final-cta h2 {
+                font-size: 29px;
+            }
+
+            .about-circle {
+                width: 230px;
+                height: 230px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+    <a href="{{ url_for('home') }}" class="logo">
+        🧩 MindMaze<span>.</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="{{ url_for('home') }}" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#cases">Mysteries</a>
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}" class="nav-button">
+            Join Now ↗
+        </a>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-tag">
+            <span class="live-dot"></span>
+            THE WORLD OF MYSTERY AWAITS
+        </div>
+
+        <h1>
+            ENTER THE <span>MYSTERY.</span><br>
+            CHALLENGE YOUR <span>MIND.</span>
+        </h1>
+
+        <p class="hero-description">
+            Discover hidden clues, solve mind-bending puzzles,
+            investigate mysterious cases and prove your detective skills.
+            Every mystery is a new challenge waiting for you.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{{ url_for('register') }}" class="primary-btn">
+                Start Your Journey →
+            </a>
+
+            <a href="#cases" class="secondary-btn">
+                Explore Mysteries
+            </a>
+        </div>
+
+        <div class="hero-features">
+            <div>🔍 Become a Detective</div>
+            <div>🧠 Challenge Your Brain</div>
+            <div>🔐 Solve Every Puzzle</div>
+        </div>
+
+    </div>
+
+    <!-- HERO VISUAL -->
+
+    <div class="hero-visual">
+
+        <div class="glow-circle"></div>
+
+        <div class="mystery-card">
+
+            <div class="mystery-card-top">
+                <span>CLASSIFIED CASE</span>
+                <span class="case-status">● ACTIVE</span>
+            </div>
+
+            <div class="mystery-icon">🕵️</div>
+
+            <h2>THE UNKNOWN</h2>
+
+            <p>
+                Every mystery has a secret.
+                Can you discover the truth?
+            </p>
+
+            <div class="mystery-divider"></div>
+
+            <div class="mystery-info">
+                <span>DIFFICULTY</span>
+                <strong>UNPREDICTABLE</strong>
+            </div>
+
+            <div class="mystery-info">
+                <span>YOUR MISSION</span>
+                <strong>FIND THE CLUES</strong>
+            </div>
+
+            <div class="mystery-stamp">TOP SECRET</div>
+
+        </div>
+
+        <div class="floating-icon icon-one">🔎</div>
+        <div class="floating-icon icon-two">🔐</div>
+        <div class="floating-icon icon-three">🧩</div>
+
+    </div>
+
+</section>
+
+<!-- STATS -->
+
+<section class="stats-section">
+
+    <div class="stat-item">
+        <h2>10<span>+</span></h2>
+        <p>Mystery Challenges</p>
+    </div>
+
+    <div class="stat-item">
+        <h2>50<span>+</span></h2>
+        <p>Brain Puzzles</p>
+    </div>
+
+    <div class="stat-item">
+        <h2>5</h2>
+        <p>Difficulty Levels</p>
+    </div>
+
+    <div class="stat-item">
+        <h2>∞</h2>
+        <p>Possibilities</p>
+    </div>
+
+</section>
+
+<!-- MYSTERY CASES -->
+
+<section class="cases-section" id="cases">
+
+    <div class="section-heading">
+
+        <p class="section-tag">CHOOSE YOUR CHALLENGE</p>
+
+        <h2>Popular <span>Mystery Cases</span></h2>
+
+        <p>
+            Three mysteries. Countless clues. One brilliant detective.
+            Are you ready?
+        </p>
+
+    </div>
+
+    <div class="case-container">
+
+        <!-- CASE 1: HAUNTED MANSION -->
+
+        <div class="case-card">
+
+            <div class="case-image haunted">
+                <img
+                    src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/58e2c349-b6a5-4c9b-aba1-86818f3db93a/dgcpdy2-331b532c-5809-48e4-9c29-1e436a3ddc6a.png/v1/fill/w_1024,h_623,q_80,strp/haunted_house_by_kristinward_dgcpdy2-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NjIzIiwicGF0aCI6Ii9mLzU4ZTJjMzQ5LWI2YTUtNGM5Yi1hYmExLTg2ODE4ZjNkYjkzYS9kZ2NwZHkyLTMzMWI1MzJjLTU4MDktNDhlNC05YzI5LTFlNDM2YTNkZGM2YS5wbmciLCJ3aWR0aCI6Ijw9MTAyNCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.Fs7eZOuELLOpxdrkggPD0-KE6Z3pKafxKuOHfFQtAFg"
+                    alt="Haunted Mansion"
+                    loading="lazy"
+                >
+                <label>EASY</label>
+            </div>
+
+            <div class="case-content">
+
+                <p class="case-number">CASE #001</p>
+
+                <h3>The Haunted Mansion</h3>
+
+                <p>
+                    A mysterious mansion hides a secret waiting
+                    to be discovered.
+                </p>
+
+                <a href="{{ url_for('register') }}" class="case-link">
+                    Investigate Case →
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- CASE 2: MISSING DIAMOND -->
+
+        <div class="case-card">
+
+            <div class="case-image diamond">
+                <img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTv_21urQQUXvUitXqPSU1ju9FqQ_ko0ePc8OvkFxOfVJPBdRuYX__rhDCw&s=10"
+                    alt="Missing Diamond"
+                    loading="lazy"
+                >
+                <label>MEDIUM</label>
+            </div>
+
+            <div class="case-content">
+
+                <p class="case-number">CASE #002</p>
+
+                <h3>The Missing Diamond</h3>
+
+                <p>
+                    A priceless diamond has disappeared.
+                    Can you find the truth?
+                </p>
+
+                <a href="{{ url_for('register') }}" class="case-link">
+                    Investigate Case →
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- CASE 3: LAST TRAIN -->
+
+        <div class="case-card">
+
+            <div class="case-image train">
+                <img
+                    src="https://readscarystories.com/wp-content/uploads/2024/09/train.webp"
+                    alt="Last Train"
+                    loading="lazy"
+                >
+                <label>HARD</label>
+            </div>
+
+            <div class="case-content">
+
+                <p class="case-number">CASE #003</p>
+
+                <h3>The Last Train</h3>
+
+                <p>
+                    A strange message begins an unforgettable
+                    investigation.
+                </p>
+
+                <a href="{{ url_for('register') }}" class="case-link">
+                    Investigate Case →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="all-cases">
+
+        <a href="{{ url_for('login') }}" class="secondary-btn">
+            View All Mysteries →
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section class="about-section" id="about">
+
+    <div class="about-visual">
+
+        <div class="about-circle"></div>
+
+        <div class="about-symbol">🧩</div>
+
+    </div>
+
+    <div class="about-content">
+
+        <p class="section-tag">ABOUT MINDMAZE</p>
+
+        <h2>
+            Think Deeper.<br>
+            <span>Discover More.</span>
+        </h2>
+
+        <p>
+            MindMaze is an interactive mystery and puzzle platform
+            designed to challenge your logical thinking and
+            problem-solving skills through exciting investigations.
+        </p>
+
+        <div class="about-points">
+            <div>✓ Interactive mystery cases</div>
+            <div>✓ Brain-teasing puzzles and clues</div>
+            <div>✓ Points and player leaderboard</div>
+            <div>✓ Personal detective experience</div>
+        </div>
+
+        <a href="{{ url_for('register') }}" class="primary-btn">
+            Become a Detective →
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FINAL CALL TO ACTION -->
+
+
+<!-- FINAL CALL TO ACTION -->
+
+<section class="final-cta">
+
+    <div class="final-cta-content">
+
+        <img
+            src="{{ url_for('static', filename='images/unlock-unknown.png') }}"
+            alt="Are You Ready to Unlock the Unknown?"
+            class="unlock-image"
+        >
+<br> <br><br>
+        <p>
+            Every clue matters. Every decision counts.
+        </p>
+<br><br><br>
+        <a href="{{ url_for('register') }}" class="primary-btn">
+            Join MindMaze Now →
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <a href="{{ url_for('home') }}" class="logo">
+        🧩 MindMaze<span>.</span>
+    </a>
+
+    <p>Where every mystery has a story.</p>
+
+    <div class="footer-links">
+
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="#about">About</a>
+        <a href="#cases">Mysteries</a>
+        <a href="{{ url_for('login') }}">Login</a>
+
+    </div>
+
+    <p class="copyright">
+        © 2026 MindMaze. All Rights Reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>

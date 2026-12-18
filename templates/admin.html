@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Panel | MindMaze</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top left, #39206b, transparent 35%),
+                linear-gradient(135deg, #10091f, #1c1035, #10091f);
+            color: white;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(20, 12, 37, 0.9);
+            border-bottom: 1px solid rgba(180, 140, 255, 0.15);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #c4a5ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #d5c8e8;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #c4a5ff;
+        }
+
+        /* DASHBOARD */
+
+        .cases {
+            max-width: 1150px;
+            margin: auto;
+            padding: 55px 25px;
+        }
+
+        .tagline {
+            text-align: center;
+            color: #b58cff;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .dashboard-title {
+            text-align: center;
+            font-size: 34px;
+            margin-bottom: 40px;
+        }
+
+        .case-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-bottom: 40px;
+        }
+
+        .case-card {
+            padding: 30px 20px;
+            text-align: center;
+            background: rgba(35, 23, 61, 0.88);
+            border: 1px solid rgba(180, 140, 255, 0.2);
+            border-radius: 18px;
+            transition: 0.3s;
+        }
+
+        .case-card:hover {
+            transform: translateY(-5px);
+            border-color: #a77bff;
+            box-shadow: 0 12px 30px rgba(120, 70, 200, 0.15);
+        }
+
+        .case-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .case-card h3 {
+            color: #c9b9e3;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .case-card h2 {
+            color: #c4a5ff;
+            font-size: 32px;
+        }
+
+        /* PLAYER TABLE */
+
+        .game-container {
+            padding: 30px;
+            background: rgba(35, 23, 61, 0.88);
+            border: 1px solid rgba(180, 140, 255, 0.2);
+            border-radius: 18px;
+            overflow-x: auto;
+        }
+
+        .game-container h2 {
+            font-size: 22px;
+            margin-bottom: 25px;
+            color: #e4d8ff;
+        }
+
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+
+        .leaderboard-table th {
+            background: rgba(130, 85, 200, 0.2);
+            color: #d5baff;
+            padding: 16px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        .leaderboard-table td {
+            padding: 16px;
+            border-bottom: 1px solid rgba(180, 140, 255, 0.12);
+            color: #d4c9e3;
+            font-size: 14px;
+        }
+
+        .leaderboard-table tr:hover td {
+            background: rgba(167, 123, 255, 0.07);
+        }
+
+        .leaderboard-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ADMIN LOGIN */
+
+        .auth-body {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 20px;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 430px;
+            padding: 42px 35px;
+            background: rgba(35, 23, 61, 0.9);
+            border: 1px solid rgba(180, 140, 255, 0.2);
+            border-radius: 22px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
+
+        .auth-logo {
+            font-size: 48px;
+            margin-bottom: 18px;
+        }
+
+        .auth-container h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .auth-description {
+            color: #b9adc9;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .flash-message {
+            background: rgba(255, 80, 110, 0.12);
+            color: #ff9aaa;
+            border: 1px solid rgba(255, 80, 110, 0.3);
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-size: 13px;
+        }
+
+        form {
+            text-align: left;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #51406d;
+            border-radius: 10px;
+            outline: none;
+            background: #190f2c;
+            color: white;
+            font-size: 14px;
+        }
+
+        input::placeholder {
+            color: #8d819e;
+        }
+
+        input:focus {
+            border-color: #a77bff;
+            box-shadow: 0 0 0 3px rgba(167, 123, 255, 0.12);
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #9b5cff, #7138db);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(140, 80, 255, 0.3);
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 25px;
+            color: #b9adc9;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .back-home:hover {
+            color: #c4a5ff;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 700px) {
+            .case-container {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .dashboard-title {
+                font-size: 27px;
+            }
+
+            .game-container {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .navbar {
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .auth-container {
+                padding: 35px 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">🧩 MindMaze Admin</div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+
+            {% if dashboard %}
+                <a href="/admin/logout">Logout</a>
+            {% endif %}
+        </div>
+
+    </nav>
+
+    {% if dashboard %}
+
+    <!-- ADMIN DASHBOARD -->
+
+    <section class="cases">
+
+        <p class="tagline">ADMINISTRATION PANEL</p>
+
+        <h1 class="dashboard-title">Admin Dashboard</h1>
+
+        <div class="case-container">
+
+            <div class="case-card">
+                <div class="case-icon">👥</div>
+                <h3>Total Players</h3>
+                <h2>{{ total_users }}</h2>
+            </div>
+
+            <div class="case-card">
+                <div class="case-icon">🧩</div>
+                <h3>Total Mysteries</h3>
+                <h2>{{ total_cases }}</h2>
+            </div>
+
+            <div class="case-card">
+                <div class="case-icon">🏆</div>
+                <h3>Total Points</h3>
+                <h2>{{ total_score }}</h2>
+            </div>
+
+        </div>
+
+        <div class="game-container">
+
+            <h2>👥 Registered Players</h2>
+
+            <table class="leaderboard-table">
+
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for player in top_players %}
+
+                    <tr>
+                        <td>{{ player.username }}</td>
+                        <td>{{ player.email }}</td>
+                        <td>{{ player.score }} points</td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="3">No registered players yet.</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    {% else %}
+
+    <!-- ADMIN LOGIN -->
+
+    <section class="auth-body">
+
+        <div class="auth-container">
+
+            <div class="auth-logo">🔐</div>
+
+            <h2>Admin Login</h2>
+
+            <p class="auth-description">
+                Welcome to MindMaze Administration
+            </p>
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <div class="flash-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST">
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Admin Username"
+                    required
+                >
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Admin Password"
+                    required
+                >
+
+                <button type="submit" class="auth-btn">
+                    Login as Admin →
+                </button>
+
+            </form>
+
+            <a href="/" class="back-home">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+</body>
+</html>

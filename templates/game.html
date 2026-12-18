@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ case.title }} | MindMaze</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top left, #39206b, transparent 35%),
+                linear-gradient(135deg, #10091f, #1c1035, #10091f);
+            color: white;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(20, 12, 37, 0.9);
+            border-bottom: 1px solid rgba(180, 140, 255, 0.15);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #c4a5ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: #d5c8e8;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #c4a5ff;
+        }
+
+        .game-section {
+            padding: 55px 20px;
+        }
+
+        .game-container {
+            max-width: 850px;
+            margin: auto;
+            padding: 40px;
+            background: rgba(35, 23, 61, 0.88);
+            border: 1px solid rgba(180, 140, 255, 0.2);
+            border-radius: 22px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        .tagline {
+            text-align: center;
+            color: #b58cff;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin-bottom: 22px;
+        }
+
+        .case-icon {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #7040bd, #38205f);
+            border: 1px solid rgba(196, 165, 255, 0.3);
+            border-radius: 22px;
+            font-size: 42px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .difficulty {
+            display: table;
+            margin: 0 auto 35px;
+            padding: 8px 18px;
+            border-radius: 30px;
+            background: rgba(167, 123, 255, 0.15);
+            border: 1px solid rgba(167, 123, 255, 0.35);
+            color: #d3baff;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .story-box,
+        .clue-box,
+        .question-box {
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 22px;
+        }
+
+        .story-box {
+            background: rgba(91, 63, 143, 0.18);
+            border: 1px solid rgba(167, 123, 255, 0.2);
+        }
+
+        .clue-box {
+            background: rgba(40, 120, 160, 0.10);
+            border: 1px solid rgba(90, 180, 230, 0.2);
+        }
+
+        .question-box {
+            background: rgba(115, 73, 180, 0.13);
+            border: 1px solid rgba(180, 140, 255, 0.25);
+        }
+
+        .story-box h3,
+        .clue-box h3,
+        .question-box h3 {
+            font-size: 19px;
+            margin-bottom: 14px;
+        }
+
+        .story-box h3 {
+            color: #d0b5ff;
+        }
+
+        .clue-box h3 {
+            color: #8ddaff;
+        }
+
+        .question-box h3 {
+            color: #d0b5ff;
+        }
+
+        .story-box p,
+        .clue-box p,
+        .question-box > p {
+            color: #d1c7df;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .timer {
+            text-align: center;
+            margin: 25px 0;
+            padding: 16px;
+            background: rgba(20, 12, 37, 0.8);
+            border-radius: 12px;
+            color: #d5c8e8;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        #timer {
+            color: #ff9cba;
+            font-size: 25px;
+            font-weight: 800;
+            margin-left: 5px;
+        }
+
+        .hint-btn {
+            display: block;
+            margin: 0 auto 20px;
+            padding: 11px 22px;
+            border: 1px solid #9c73e8;
+            border-radius: 9px;
+            background: rgba(145, 90, 220, 0.15);
+            color: #d7bdff;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .hint-btn:hover {
+            background: #7543bd;
+            color: white;
+        }
+
+        #hint-text {
+            display: none;
+            padding: 15px;
+            margin-bottom: 20px;
+            background: rgba(167, 123, 255, 0.1);
+            border: 1px solid rgba(167, 123, 255, 0.25);
+            border-radius: 10px;
+            color: #d8c5ff;
+            line-height: 1.6;
+        }
+
+        .game-message {
+            padding: 13px;
+            margin-bottom: 18px;
+            border-radius: 9px;
+            background: rgba(255, 80, 110, 0.12);
+            border: 1px solid rgba(255, 80, 110, 0.3);
+            color: #ff9aaa;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        #answer-form input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 18px;
+            border: 1px solid #51406d;
+            border-radius: 10px;
+            outline: none;
+            background: #190f2c;
+            color: white;
+            font-size: 14px;
+        }
+
+        #answer-form input::placeholder {
+            color: #8d819e;
+        }
+
+        #answer-form input:focus {
+            border-color: #a77bff;
+            box-shadow: 0 0 0 3px rgba(167, 123, 255, 0.12);
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #9b5cff, #7138db);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(140, 80, 255, 0.3);
+        }
+
+        .solved-label {
+            text-align: center;
+            color: #7ee6ad !important;
+            background: rgba(60, 200, 130, 0.1);
+            border: 1px solid rgba(60, 200, 130, 0.25);
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        .back-home {
+            display: block;
+            width: fit-content;
+            margin: 30px auto 0;
+            color: #b9adc9;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .back-home:hover {
+            color: #c4a5ff;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 18px 5%;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 17px;
+            }
+
+            .game-section {
+                padding: 30px 14px;
+            }
+
+            .game-container {
+                padding: 25px 18px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .story-box,
+            .clue-box,
+            .question-box {
+                padding: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🧩 MindMaze</div>
+
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/cases">All Cases</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <section class="game-section">
+
+        <div class="game-container">
+
+            <p class="tagline">MYSTERY INVESTIGATION</p>
+
+            <div class="case-icon">{{ case.icon }}</div>
+
+            <h1>{{ case.title }}</h1>
+
+            <span class="difficulty">
+                {{ case.difficulty }} Level
+            </span>
+
+            <div class="story-box">
+                <h3>📖 Case Story</h3>
+                <p>{{ case.story }}</p>
+            </div>
+
+            <div class="clue-box">
+                <h3>🔍 Investigation Clue</h3>
+                <p>{{ case.clue }}</p>
+            </div>
+
+            <div class="question-box">
+
+                <h3>🧠 Solve the Puzzle</h3>
+
+                <p>{{ case.question }}</p>
+
+                {% if solved %}
+
+                    <h3 class="solved-label">
+                        ✓ Mystery Solved!
+                    </h3>
+
+                {% else %}
+
+                    <div class="timer">
+                        Time Left:
+                        <span id="timer">60</span> seconds
+                    </div>
+
+                    <button
+                        type="button"
+                        class="hint-btn"
+                        onclick="showHint()"
+                    >
+                        💡 Show Hint
+                    </button>
+
+                    <p id="hint-text">
+                        {{ case.clue }}
+                    </p>
+
+                    {% if message %}
+                        <div class="game-message">
+                            {{ message }}
+                        </div>
+                    {% endif %}
+
+                    <form method="POST" id="answer-form">
+
+                        <input
+                            type="text"
+                            name="answer"
+                            placeholder="Enter your answer..."
+                            required
+                        >
+
+                        <button type="submit" class="auth-btn">
+                            Submit Answer →
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+            <a href="/cases" class="back-home">
+                ← Back to Cases
+            </a>
+
+        </div>
+
+    </section>
+
+    <script>
+        function showHint() {
+            const hint = document.getElementById("hint-text");
+
+            if (hint.style.display === "none" || hint.style.display === "") {
+                hint.style.display = "block";
+            } else {
+                hint.style.display = "none";
+            }
+        }
+
+        // Countdown timer
+        const timerElement = document.getElementById("timer");
+        const answerForm = document.getElementById("answer-form");
+
+        if (timerElement && answerForm) {
+            let timeLeft = 60;
+
+            const countdown = setInterval(function () {
+                timeLeft--;
+
+                timerElement.textContent = timeLeft;
+
+                if (timeLeft <= 0) {
+                    clearInterval(countdown);
+
+                    timerElement.textContent = "0";
+
+                    const message = document.createElement("p");
+                    message.className = "game-message";
+                    message.textContent = "Time is up! Please return to the cases page.";
+
+                    answerForm.replaceWith(message);
+                }
+
+            }, 1000);
+        }
+    </script>
+
+</body>
+</html>

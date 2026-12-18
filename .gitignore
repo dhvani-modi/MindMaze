@@ -1,0 +1,30 @@
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Local database
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# VS Code
+.vscode/
+
+# Vercel
+.vercel/
+
+# Operating system
+.DS_Store
+Thumbs.db

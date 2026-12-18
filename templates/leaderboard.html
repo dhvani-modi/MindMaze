@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Leaderboard | MindMaze</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #100d20;
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #1d1733;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid #3b3059;
+        }
+
+        .logo {
+            color: #b99aff;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #e7e0f5;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #b99aff;
+        }
+
+        /* MAIN SECTION */
+        .leaderboard-section {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 22px;
+        }
+
+        /* HEADER */
+        .leaderboard-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(120deg, #30204f, #211a38);
+            border: 1px solid #4a376c;
+            border-radius: 18px;
+            margin-bottom: 30px;
+        }
+
+        .tagline {
+            color: #c19aff;
+            font-size: 13px;
+            letter-spacing: 3px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .leaderboard-header h1 {
+            font-size: 36px;
+            margin-bottom: 13px;
+        }
+
+        .leaderboard-header p {
+            color: #bdb3d0;
+            line-height: 1.7;
+        }
+
+        .trophy {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        /* TABLE CONTAINER */
+        .table-card {
+            background: #211a38;
+            border: 1px solid #3b3059;
+            border-radius: 16px;
+            padding: 25px;
+            overflow: hidden;
+        }
+
+        .table-heading {
+            font-size: 21px;
+            color: #e6dcff;
+            margin-bottom: 22px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 450px;
+        }
+
+        .leaderboard-table thead {
+            background: #30264b;
+        }
+
+        .leaderboard-table th {
+            color: #c19aff;
+            padding: 18px;
+            text-align: left;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .leaderboard-table td {
+            padding: 18px;
+            border-bottom: 1px solid #3b3059;
+            color: #e1d9ee;
+            font-size: 14px;
+        }
+
+        .leaderboard-table tbody tr {
+            transition: 0.3s;
+        }
+
+        .leaderboard-table tbody tr:hover {
+            background: #30264b;
+        }
+
+        .leaderboard-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* RANK BADGES */
+        .rank-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-weight: bold;
+            background: #403653;
+            color: white;
+        }
+
+        .rank-first {
+            background: #d6a72d;
+            color: #211600;
+        }
+
+        .rank-second {
+            background: #aeb6c4;
+            color: #171b22;
+        }
+
+        .rank-third {
+            background: #b8794d;
+            color: #241307;
+        }
+
+        .player-name {
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .score {
+            color: #c19aff;
+            font-weight: bold;
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            text-align: center;
+            padding: 35px 15px !important;
+            color: #aaa2bb !important;
+        }
+
+        /* BUTTON */
+        .back-button {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 14px 24px;
+            background: #8059d9;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-button:hover {
+            background: #9b78ec;
+            transform: translateY(-3px);
+        }
+
+        .button-area {
+            text-align: center;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #8e879d;
+            margin-top: 50px;
+            border-top: 1px solid #302644;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 650px) {
+            nav {
+                flex-direction: column;
+                padding: 18px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .leaderboard-header {
+                padding: 30px 15px;
+            }
+
+            .leaderboard-header h1 {
+                font-size: 27px;
+            }
+
+            .table-card {
+                padding: 15px;
+            }
+
+            .leaderboard-section {
+                margin-top: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">🕵 MindMaze</div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('cases') }}">Mysteries</a>
+            <a href="{{ url_for('leaderboard') }}" class="active">Leaderboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <!-- LEADERBOARD -->
+    <main class="leaderboard-section">
+
+        <section class="leaderboard-header">
+
+            <div class="trophy">🏆</div>
+
+            <p class="tagline">TOP DETECTIVES</p>
+
+            <h1>MindMaze Leaderboard</h1>
+
+            <p>
+                Discover the top detectives and see who has earned
+                the highest scores in MindMaze.
+            </p>
+
+        </section>
+
+        <!-- PLAYER TABLE -->
+        <section class="table-card">
+
+            <h2 class="table-heading">
+                ⭐ Detective Rankings
+            </h2>
+
+            <div class="table-wrapper">
+
+                <table class="leaderboard-table">
+
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Player</th>
+                            <th>Score</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for user in users %}
+
+                        <tr>
+
+                            <td>
+                                {% if loop.index == 1 %}
+                                    <span class="rank-badge rank-first">1</span>
+                                {% elif loop.index == 2 %}
+                                    <span class="rank-badge rank-second">2</span>
+                                {% elif loop.index == 3 %}
+                                    <span class="rank-badge rank-third">3</span>
+                                {% else %}
+                                    <span class="rank-badge">{{ loop.index }}</span>
+                                {% endif %}
+                            </td>
+
+                            <td class="player-name">
+                                {{ user.username }}
+                            </td>
+
+                            <td class="score">
+                                🏅 {{ user.score }} points
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="3" class="empty-state">
+                                🔍 No players found yet. Be the first detective!
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- BACK BUTTON -->
+        <div class="button-area">
+            <a href="{{ url_for('dashboard') }}" class="back-button">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 MindMaze | Think Like a Detective</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMaze | Mystery Cases</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b0c19;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .cases-section {
+            min-height: 100vh;
+            padding: 35px 5% 55px;
+            background: #0b0c19;
+        }
+
+        /* Mystery Banner */
+        .mystery-banner {
+            width: 100%;
+            max-width: 1500px;
+            margin: 0 auto 25px;
+            overflow: hidden;
+            border-radius: 15px;
+            border: 1px solid #393052;
+            box-shadow: 0 8px 30px #0008;
+        }
+
+        .mystery-banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .cases-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .cases-heading h1 {
+            color: #c49aff;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .cases-heading p {
+            color: #aaa7bd;
+            font-size: 15px;
+        }
+
+        /* Search and Filter */
+        .case-tools {
+            max-width: 850px;
+            margin: 30px auto;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .case-tools input,
+        .case-tools select {
+            padding: 14px 18px;
+            border: 1px solid #464064;
+            border-radius: 10px;
+            background: #17172b;
+            color: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .case-tools input {
+            flex: 1;
+            min-width: 230px;
+        }
+
+        .case-tools select {
+            min-width: 180px;
+            cursor: pointer;
+        }
+
+        .case-tools input:focus,
+        .case-tools select:focus {
+            border-color: #a78bfa;
+        }
+
+        .case-count {
+            text-align: center;
+            color: #aaa7bd;
+            margin-bottom: 25px;
+            font-size: 13px;
+        }
+
+        /* Case Cards */
+        .case-container {
+            max-width: 1250px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .case-card {
+            min-width: 0;
+            background: #15162b;
+            border: 1px solid #302c4b;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            transition: 0.3s ease;
+        }
+
+        .case-card:hover {
+            transform: translateY(-6px);
+            border-color: #8b5cf6;
+            box-shadow: 0 12px 30px #0005;
+        }
+
+        .case-image {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            display: block;
+            background: #211a38;
+        }
+
+        .case-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .case-card h3 {
+            color: #f8f7ff;
+            font-size: 19px;
+            margin: 8px 0 12px;
+        }
+
+        .case-card p {
+            color: #aaa7bd;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 8px 0;
+        }
+
+        .difficulty {
+            color: #b99aff;
+            font-size: 12px;
+            margin: 10px 0;
+            text-transform: capitalize;
+        }
+
+        .case-card a {
+            display: inline-block;
+            margin-top: auto;
+            padding-top: 15px;
+            color: #d0baff;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .case-card a:hover {
+            color: white;
+        }
+
+        .solved-status {
+            color: #72e6a0 !important;
+            font-weight: 600;
+            margin: 12px 0;
+        }
+
+        .case-card.hidden {
+            display: none;
+        }
+
+        .no-cases {
+            display: none;
+            text-align: center;
+            color: #c9c5dc;
+            padding: 50px 20px;
+        }
+
+        .no-cases h2 {
+            margin-bottom: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .case-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .cases-section {
+                padding: 25px 5% 40px;
+            }
+
+            .case-container {
+                grid-template-columns: 1fr;
+            }
+
+            .cases-heading h1 {
+                font-size: 25px;
+            }
+
+            .case-tools {
+                flex-direction: column;
+            }
+
+            .case-tools input,
+            .case-tools select {
+                width: 100%;
+            }
+
+            .case-image {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">🧩 MindMaze</div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('cases') }}">Cases</a>
+        <a href="{{ url_for('leaderboard') }}">Leaderboard</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</nav>
+
+{% set image_urls = {
+    "1": "https://cdn.displate.com/artwork/270x380/2023-10-27/dcd04e1ea7b96e5f3376fdd9aa5e0979_2418056dec8ee3237b9e3bc8ff59a98b.jpg",
+    "2": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTU3gpTZPpyhG3mo3gJBFrqI48Bwa2OkUgNcL-Zu_hXJlyo_6Rs2iCcs1uS&s=10",
+    "3": "https://thumbs.dreamstime.com/b/mysterious-train-foggy-graveyard-night-eerie-atmosphere-captivating-scene-emerging-thick-fog-casting-366740731.jpg",
+    "4": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNE-SeNPRk5QUMTRUBvvsTJnyJBtZGzOGEd57VlqtuDaEwvzpXPzF1L3I&s=10",
+    "5": "https://t3.ftcdn.net/jpg/00/95/62/08/360_F_95620899_O5nqNp4nV8ldpvYpFMPTFGeTs71iX3bl.jpg",
+    "6": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8Fnop6nMllCnCIPOFYbPDIMdQgsoUI0DzlTZY25QtRrSBCaw7y8x0uIo&s=10",
+    "7": "https://images.pexels.com/photos/18132311/pexels-photo-18132311/free-photo-of-lamp-and-doors-in-empty-room.jpeg?h=1000&w=1500&fit=crop",
+    "8": "https://www.brambleberry.com/on/demandware.static/-/Sites-brambleberry-master-catalog/default/dw3d463d51/projectimages/PS000261-PS000280/PS000270_midnightmagiccandle_main.jpg",
+    "9": "https://imageio.forbes.com/specials-images/imageserve/6043a60759cea50c80493aa7/0x0.jpg?format=jpg&height=900&width=1600&fit=bounds",
+    "10": "https://t4.ftcdn.net/jpg/20/57/21/83/360_F_2057218379_KozVVX2p2yREsRqo2TqBAbVN7c8cF43P.jpg",
+    "11": "https://cdn.shopaccino.com/johns-music/products/clp765gp-448455_l.jpg?v=751",
+    "12": "https://img.magnific.com/free-psd/stack-soft-luxurious-bath-towels_191095-78458.jpg?semt=ais_hybrid&w=740&q=80",
+    "13": "https://images.pexels.com/photos/4792525/pexels-photo-4792525.jpeg",
+    "14": "https://cms.cloudinary.vpsvc.com/image/upload/if_ar_gt_1.1/c_scale,t_pdpHeroGallery_Gallery/if_else/c_scale,w_816/if_end/f_auto,q_auto:best,dpr_1.0/India%20LOB/Stamps/Basic%20Rubber%20Stamps/IN_Basic-Rubber-Stamps_01",
+    "15": "https://img.magnific.com/free-photo/book-composition-with-open-book_23-2147690555.jpg?semt=ais_hybrid&w=740&q=80",
+    "16": "https://img.magnific.com/free-psd/transparent-plastic-bottle-mockup-with-black-cap_191095-77594.jpg?semt=ais_hybrid&w=740&q=80",
+    "17": "https://www.photoland.in/wp-content/uploads/2025/05/Office-ID-Card-Aluminum-Metal-Vertical_Design-1-Material.jpg",
+    "18": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQazeIxTXN305vhSmbM92yiGN0CQegqg-X0U3q1_72HdNUK_jq3irA4okI&s=10",
+    "19": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTugDocrLfg_A71QgFX_XvigTALl43buKmN_9mz3OcGHtY3M6GBVhn82IHw&s=10",
+    "20": "https://images.pexels.com/photos/1029141/pexels-photo-1029141.jpeg"
+} %}
+
+<section class="cases-section">
+
+    <!-- New Mystery Banner -->
+    <div class="mystery-banner">
+        <img
+            src="{{ url_for('static', filename='images/mystery-banner.png') }}"
+            alt="Explore Mystery Challenges"
+        >
+    </div>
+
+    <div class="cases-heading">
+        <h1>🕵️ Explore Mystery Challenges</h1>
+        <p>Choose your mystery, investigate clues, and become a master detective.</p>
+    </div>
+
+    <!-- Search and Difficulty Filter -->
+    <div class="case-tools">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search mystery cases..."
+            oninput="filterCases()"
+        >
+
+        <select id="difficultyFilter" onchange="filterCases()">
+            <option value="all">All Difficulties</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+        </select>
+
+    </div>
+
+    <p class="case-count" id="caseCount">
+        Showing {{ cases|length }} mystery cases
+    </p>
+
+    <div class="case-container" id="caseContainer">
+
+        {% for case in cases %}
+
+        <div class="case-card"
+             data-title="{{ case.title|lower }}"
+             data-difficulty="{{ case.difficulty|lower }}">
+
+            <img
+                class="case-image"
+                src="{{ image_urls.get(case.id|string, url_for('static', filename='images/default.jpg')) }}"
+                alt="{{ case.title }}"
+                loading="lazy"
+                onerror="this.onerror=null; this.style.display='none';"
+            >
+
+            <div class="case-content">
+
+                <h3>{{ case.title }}</h3>
+
+                <p>{{ case.description }}</p>
+
+                <div class="difficulty">
+                    {{ case.difficulty }}
+                </div>
+
+                {% if case.id in solved %}
+
+                    <p class="solved-status">
+                        ✓ Case Solved
+                    </p>
+
+                    <a href="{{ url_for('game', case_id=case.id) }}">
+                        View Case →
+                    </a>
+
+                {% else %}
+
+                    <a href="{{ url_for('game', case_id=case.id) }}">
+                        Investigate →
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="no-cases" id="noCases">
+        <h2>No Mysteries Found!</h2>
+        <p>Try another search or difficulty.</p>
+    </div>
+
+</section>
+
+<script>
+function filterCases() {
+
+    const searchText = document
+        .getElementById("searchInput")
+        .value.toLowerCase()
+        .trim();
+
+    const difficulty = document
+        .getElementById("difficultyFilter")
+        .value;
+
+    const cards = document.querySelectorAll(".case-card");
+
+    let visibleCount = 0;
+
+    cards.forEach(function(card) {
+
+        const title = card.dataset.title;
+        const cardDifficulty = card.dataset.difficulty;
+
+        const matchesSearch = title.includes(searchText);
+
+        const matchesDifficulty =
+            difficulty === "all" ||
+            cardDifficulty === difficulty;
+
+        if (matchesSearch && matchesDifficulty) {
+            card.classList.remove("hidden");
+            visibleCount++;
+        } else {
+            card.classList.add("hidden");
+        }
+
+    });
+
+    document.getElementById("caseCount").textContent =
+        "Showing " + visibleCount + " mystery cases";
+
+    document.getElementById("noCases").style.display =
+        visibleCount === 0 ? "block" : "none";
+}
+</script>
+
+</body>
+</html>
